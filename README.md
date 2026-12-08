@@ -99,10 +99,14 @@ The simulated attack scenario maps to the following MITRE ATT&CK techniques:
 
 ---
 
+
 ## Key Findings & Investigation Notes
 
-- **Source IP Observation:** RDP logon failure events (4625) recorded the source address as `192.168.56.101`, due to how Windows handles RDP Network Level Authentication (NLA) internally. In a production environment, firewall and network flow logs would help correlate the actual external source IP.
+- **Source IP Analysis:** The failed RDP logon events (Event ID `4625`) recorded the source IP address as `192.168.56.101`, corresponding to the Kali Linux machine used during the attack simulation. This helped identify the source of the authentication attempts within the isolated lab network.
 
+- **Brute-Force Activity:** Multiple failed login attempts (Event ID `4625`) against the `Administrator` account, followed by a successful login (Event ID `4624`), confirmed the simulated brute-force attack and subsequent account compromise.
+
+- **SIEM Detection:** The collected Windows Security logs were successfully forwarded to Splunk and used to identify failed authentication attempts, monitor login activity, and investigate the successful login. These events also provide a foundation for creating correlation searches, threshold-based alerts, and security monitoring dashboards.
 - **Brute-Force Detection Pattern:** A high volume of Event ID `4625` (failed logons) against a single account within a short time window, followed by Event ID `4624` (successful logon), provides a strong indicator of a potential brute-force attack followed by successful authentication.
 
 - **SIEM Detection Opportunity:** This pattern can be used as a foundation for Splunk correlation searches, threshold-based alerts, and security monitoring dashboards.
