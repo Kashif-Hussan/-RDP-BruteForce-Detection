@@ -14,7 +14,7 @@ This project demonstrates an end-to-end Security Operations Center (SOC) lab env
 
 ## Data pipeline:
 
-Windows 11 (Security, System & Sysmon Event Logs)
+Windows Server 2022 (Security, System & Sysmon Event Logs)
         │
         │  Splunk Universal Forwarder
         │  (Log Collection & Forwarding)
