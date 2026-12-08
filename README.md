@@ -73,3 +73,36 @@ Tracks failed authentication attempts over time to identify unusual login activi
 index=windows_logs sourcetype="WinEventLog:Security" EventCode=4625
 | timechart span=1m count AS failed_logons
 ```
+
+
+## Dashboard
+
+A **Splunk Enterprise Dashboard** named `RDP Brute Force Detection` was developed to monitor authentication activity, identify suspicious login patterns, and visualize potential account compromise through four panels:
+
+1. **Total Failed Login Attempts** — Single-value visualization displaying the total number of failed authentication attempts.
+2. **Failed Logons Over Time** — Timeline chart highlighting login failure trends and potential brute-force activity.
+3. **Successful Logon (Compromise Confirmed)** — Identifies successful authentication following repeated failed login attempts.
+4. **Failed RDP Logon Attempts** — Detailed event table displaying failed authentication records for investigation.
+
+*(Insert Splunk dashboard screenshot here)*
+
+---
+
+## MITRE ATT&CK Mapping
+
+The simulated attack scenario maps to the following MITRE ATT&CK techniques:
+
+| Tactic | Technique | Technique ID |
+|:---|:---|:---|
+| Credential Access | Brute Force | [T1110](https://attack.mitre.org/techniques/T1110/) |
+| Initial Access | Valid Accounts | [T1078](https://attack.mitre.org/techniques/T1078/) |
+
+---
+
+## Key Findings & Investigation Notes
+
+- **Source IP Observation:** RDP logon failure events (4625) recorded the source address as `192.168.56.101`, due to how Windows handles RDP Network Level Authentication (NLA) internally. In a production environment, firewall and network flow logs would help correlate the actual external source IP.
+
+- **Brute-Force Detection Pattern:** A high volume of Event ID `4625` (failed logons) against a single account within a short time window, followed by Event ID `4624` (successful logon), provides a strong indicator of a potential brute-force attack followed by successful authentication.
+
+- **SIEM Detection Opportunity:** This pattern can be used as a foundation for Splunk correlation searches, threshold-based alerts, and security monitoring dashboards.
