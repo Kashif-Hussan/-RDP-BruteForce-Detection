@@ -13,14 +13,15 @@ This project demonstrates an end-to-end Security Operations Center (SOC) lab env
 | Network | Isolated Environment | VirtualBox Host-Only Network (`192.168.56.0/24`) for secure communication between virtual machines. |
 
 ## Data pipeline:
+
 Windows (Security, System & Sysmon Event Logs)
-        │
-        │  Splunk Universal Forwarder
-        │  (Log Collection & Forwarding)
-        ▼
+           │
+           │  Splunk Universal Forwarder
+           │  (Log Collection & Forwarding)
+           ▼
 Kali Linux — Splunk Enterprise
-        │  (Receiving Port: 9997)
-        ▼
+           │  (Receiving Port: 9997)
+           ▼
 Splunk Index: `windows_logs`
         (Centralized Log Storage & Analysis)
 
@@ -28,4 +29,4 @@ Splunk Index: `windows_logs`
 
 An RDP brute-force attack was simulated using Hydra from Kali Linux against the Windows Server (192.168.56.20), targeting the Administrator account. A custom password list containing 16 candidate passwords, including the correct password, was used to validate the attack scenario.
 
-| hydra -l Administrator -P passlist.txt rdp://192.168.56.20 -t 4 -V |
+hydra -l Administrator -P passlist.txt rdp://192.168.56.20 -t 4 -V 
