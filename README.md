@@ -52,3 +52,33 @@ Kali Linux — Splunk Enterprise
 Splunk Index: `windows_logs`
         (Centralized Log Storage & Analysis)
 ```
+
+## Detection Logic (Splunk SPL)
+
+**1. Failed Logon Attempts (Event ID: 4625)**
+
+Identifies failed Windows authentication attempts and extracts key fields for investigation.
+
+```spl
+index=windows_logs sourcetype="WinEventLog:Security" EventCode=4625
+| table _time, Failure_Reason, Account_Name, Source_Network_Address, Logon_Type
+| sort -_time
+```
+
+**2. Successful Logon Following Failed Attempts (Event ID: 4624)**
+
+Identifies successful authentication events for the `Administrator` account.
+
+```spl
+index=windows_logs sourcetype="WinEventLog:Security" EventCode=4624 Account_Name=Administrator
+| table _time, Account_Name, Source_Network_Address, Logon_Type
+```
+
+**3. Failed Logon Volume Over Time (Alerting / Dashboard)**
+
+Tracks failed authentication attempts over time to identify unusual login activity and potential brute-force patterns.
+
+```spl
+index=windows_logs sourcetype="WinEventLog:Security" EventCode=4625
+| timechart span=1m count AS failed_logons
+```
