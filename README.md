@@ -14,13 +14,10 @@ This project demonstrates an end-to-end Security Operations Center (SOC) lab env
 
 ## Data pipeline:
 
-Windows Server 2022 (Security, System & Sysmon Event Logs)
-        │
+Windows Server (Security, System, Sysmon logs)
         │  Splunk Universal Forwarder
-        │  (Log Collection & Forwarding)
         ▼
-Kali Linux — Splunk Enterprise
-        │  (Receiving Port: 9997)
+Kali Linux — Splunk Enterprise (receiving on :9997)
+        │
         ▼
-Splunk Index: `windows_logs`
-        (Centralized Log Storage & Analysis)
+   Indexed in `windows_logs`
