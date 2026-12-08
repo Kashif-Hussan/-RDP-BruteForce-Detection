@@ -13,11 +13,13 @@ This project demonstrates an end-to-end Security Operations Center (SOC) lab env
 | Network | Isolated Environment | VirtualBox Host-Only Network (`192.168.56.0/24`) for secure communication between virtual machines. |
 
 ## Data pipeline:
-
-Windows Server (Security, System, Sysmon logs)
-        │  Splunk Universal Forwarder
-        ▼
-Kali Linux — Splunk Enterprise (receiving on :9997)
+Windows (Security, System & Sysmon Event Logs)
         │
+        │  Splunk Universal Forwarder
+        │  (Log Collection & Forwarding)
         ▼
-   Indexed in `windows_logs`
+Kali Linux — Splunk Enterprise
+        │  (Receiving Port: 9997)
+        ▼
+Splunk Index: `windows_logs`
+        (Centralized Log Storage & Analysis)
