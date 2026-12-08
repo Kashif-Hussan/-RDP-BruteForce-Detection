@@ -37,3 +37,4 @@ hydra -l windows -P passwdlst.txt rdp://192.168.56.10 -t 4 -V
 **Result:** The simulation generated **15 failed login attempts**, followed by **1 successful authentication**, demonstrating a typical RDP brute-force pattern leading to account compromise.
 
 This activity generated authentication events for subsequent log collection, SIEM detection, and security investigation in Splunk.
+
