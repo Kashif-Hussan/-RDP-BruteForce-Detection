@@ -38,3 +38,17 @@ hydra -l windows -P passwdlst.txt rdp://192.168.56.10 -t 4 -V
 
 This activity generated authentication events for subsequent log collection, SIEM detection, and security investigation in Splunk.
 
+**Data Pipeline:**
+
+```text
+Windows 11(Security, System & Sysmon Event Logs)
+        │
+        │  Splunk Universal Forwarder
+        │  (Log Collection & Forwarding)
+        ▼
+Kali Linux — Splunk Enterprise
+        │  (Receiving Port: 9997)
+        ▼
+Splunk Index: `windows_logs`
+        (Centralized Log Storage & Analysis)
+```
