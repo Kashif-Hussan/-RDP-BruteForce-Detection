@@ -31,5 +31,4 @@ An RDP brute-force attack was simulated using Hydra from Kali Linux against the 
 
 hydra -l Administrator -P passlist.txt rdp://192.168.56.20 -t 4 -V
 
-
 Result: The simulation generated 15 failed authentication attempts, followed by 1 successful login. This demonstrated a typical RDP brute-force attack pattern and provided authentication events for SIEM-based detection and investigation.
