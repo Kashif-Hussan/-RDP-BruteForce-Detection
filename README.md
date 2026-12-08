@@ -28,3 +28,4 @@ Splunk Index: `windows_logs`
 
 An RDP brute-force attack was simulated using Hydra from Kali Linux against the Windows Server (192.168.56.20), targeting the Administrator account. A custom password list containing 16 candidate passwords, including the correct password, was used to validate the attack scenario.
 
+| hydra -l Administrator -P passlist.txt rdp://192.168.56.20 -t 4 -V |
