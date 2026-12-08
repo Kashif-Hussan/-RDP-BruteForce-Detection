@@ -110,3 +110,21 @@ The simulated attack scenario maps to the following MITRE ATT&CK techniques:
 - **Brute-Force Detection Pattern:** A high volume of Event ID `4625` (failed logons) against a single account within a short time window, followed by Event ID `4624` (successful logon), provides a strong indicator of a potential brute-force attack followed by successful authentication.
 
 - **SIEM Detection Opportunity:** This pattern can be used as a foundation for Splunk correlation searches, threshold-based alerts, and security monitoring dashboards.
+
+
+## Skills Demonstrated
+
+- **SOC Lab Development:** Built and configured a virtual SOC environment using VirtualBox and isolated networking.
+- **Windows Endpoint Monitoring:** Configured Sysmon with SwiftOnSecurity configuration and Splunk Universal Forwarder for event collection.
+- **Splunk SIEM Administration:** Managed indexes, receiving configurations, and troubleshooting permissions and connectivity issues.
+- **Detection Engineering:** Developed SPL queries to identify and investigate suspicious authentication activity.
+- **MITRE ATT&CK Framework:** Mapped simulated attack activity to relevant tactics and techniques.
+- **Security Dashboard Development:** Created Splunk dashboards to visualize authentication events and monitor potential brute-force activity.
+- **Incident Documentation:** Documented attack simulation, detection logic, investigation findings, and results.
+
+
+## Next Steps
+
+- **Implement Alerting:** Configure scheduled searches and alert actions to notify analysts of suspicious authentication activity.
+- **Expand Attack Scenarios:** Extend the lab to simulate a broader attack chain, including reconnaissance, brute force, privilege escalation, and persistence.
+- **Add Linux Attack Detection:** Introduce a Linux victim machine and implement SSH brute-force detection to expand monitoring capabilities.
